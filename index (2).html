@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MakoClick — Macro recording, made easy</title>
+<meta name="description" content="MakoClick makes recording and replaying your clicks simple. A clean, lightweight macro recorder for your desktop." />
+<style>
+:root{
+  --bg:#0d111b;--panel:#151c2b;--panel2:#1b2435;--text:#f4f7ff;--muted:#a5b0c7;
+  --blue:#6c8cff;--cyan:#67e4d0;--line:rgba(255,255,255,.09);--shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(108,140,255,.16),transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,27,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.logo{width:37px;height:37px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#101525;font-weight:900;box-shadow:0 8px 25px #6c8cff40}
+.links{display:flex;gap:28px;color:var(--muted);font-size:14px}
+.links a{transition:.2s}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:15px;padding:13px 20px;font-weight:750;font-size:14px;transition:transform .22s,box-shadow .22s,background .22s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0005}
+.primary{background:linear-gradient(135deg,var(--blue),#819bff);color:#101525}
+.secondary{background:#ffffff08;border-color:var(--line);color:var(--text)}
+.small{padding:10px 15px;border-radius:12px}
+.hero{padding:88px 0 76px;display:grid;grid-template-columns:1.03fr .97fr;gap:55px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #67e4d033;background:#67e4d00d;color:var(--cyan);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(42px,6vw,70px);line-height:1.06;letter-spacing:-3.5px;margin:22px 0}
+.gradient{background:linear-gradient(100deg,#8ca5ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:510px;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:12px;color:#7f8ba4;margin-top:17px}
+.mockup{position:relative;padding:18px;border:1px solid #ffffff17;border-radius:30px;background:linear-gradient(145deg,#202a3e,#111725);box-shadow:var(--shadow);transform:rotate(1deg)}
+.mockup:before{content:"";position:absolute;inset:-18px;border-radius:40px;border:1px solid #6c8cff20;z-index:-1}
+.app{background:#0f1521;border:1px solid #ffffff0d;border-radius:20px;overflow:hidden}
+.appbar{height:49px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#171f2e;color:#aeb9ce;font-size:12px}
+.windowdots{display:flex;gap:5px}.windowdots i{width:7px;height:7px;border-radius:50%;background:#58647a}
+.appbody{padding:20px}
+.status{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.status strong{font-size:17px}.recording{font-size:11px;color:#ff8794;background:#ff667b15;padding:6px 10px;border-radius:8px}
+.timeline{background:#182234;border-radius:13px;padding:15px;margin:14px 0}
+.timeline-title{display:flex;justify-content:space-between;font-size:11px;color:#8e9bb4;margin-bottom:14px}
+.wave{height:42px;display:flex;align-items:center;gap:4px}
+.wave span{width:5px;border-radius:8px;background:linear-gradient(var(--cyan),var(--blue));height:var(--h);opacity:.8}
+.controlrow{display:flex;gap:9px}
+.fakebtn{flex:1;text-align:center;padding:11px 8px;border-radius:11px;background:#202c40;color:#b9c5db;font-size:12px;font-weight:700}
+.fakebtn.hot{background:linear-gradient(135deg,var(--blue),#819bff);color:#101525}
+.appfoot{font-size:10px;color:#69768d;text-align:center;padding:15px}
+section{padding:70px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 38px}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.7px;line-height:1.15;margin:0 0 14px}
+.section-head p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:25px;border-radius:23px;background:linear-gradient(145deg,#182132,#131a28);border:1px solid var(--line);transition:.25s}
+.feature:hover{transform:translateY(-6px);border-color:#6c8cff55;box-shadow:0 20px 40px #0003}
+.icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:#6c8cff1c;color:#8ea5ff;font-size:21px;margin-bottom:18px}
+.feature h3{margin:0 0 8px;font-size:18px}.feature p{color:var(--muted);font-size:14px;margin:0}
+.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.oscard{border:1px solid var(--line);border-radius:23px;padding:25px;background:#151c2b;display:flex;flex-direction:column;gap:12px;transition:.25s}
+.oscard:hover{background:#1a2435;transform:translateY(-5px);border-color:#67e4d055}
+.os{font-size:29px}.oscard h3{margin:0;font-size:20px}.oscard p{margin:0;color:var(--muted);font-size:13px;flex:1}.oscard .btn{margin-top:9px}
+.download-caption{text-align:center;color:#8190aa;font-size:12px;margin-top:18px}
+.cta{border:1px solid #6c8cff30;background:radial-gradient(ellipse at 100% 0%,#6c8cff24,transparent 55%),#151c2b;border-radius:30px;padding:48px;text-align:center}
+.cta p{color:var(--muted);margin:10px auto 25px;max-width:500px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#7f8ba4;font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:60px;gap:42px}.features,.downloads{grid-template-columns:1fr}.links{display:none}.mockup{max-width:560px;margin:auto}h1{letter-spacing:-2px}.cta{padding:35px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo">M</span>MakoClick</a>
+  <nav class="links"><a href="#features">Features</a><a href="#downloads">Downloads</a><a href="#about">About</a></nav>
+  <a class="btn primary small" href="#downloads">Get MakoClick <span>↗</span></a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> YOUR CLICKS, ON AUTOPILOT</div>
+    <h1>Record it once.<br><span class="gradient">Replay it anytime.</span></h1>
+    <p class="lead">MakoClick makes repetitive tasks feel effortless. Record your mouse and keyboard actions, then replay them whenever you need.</p>
+    <div class="hero-actions"><a class="btn primary" href="#downloads">⬇ Download MakoClick</a><a class="btn secondary" href="#features">Explore features <span>→</span></a></div>
+    <div class="note">Simple to use. Lightweight by design. Made for your desktop.</div>
+  </div>
+  <div class="mockup" aria-label="MakoClick app preview">
+    <div class="app"><div class="appbar"><span>◈ MakoClick</span><div class="windowdots"><i></i><i></i><i></i></div></div>
+      <div class="appbody"><div class="status"><strong>My Macro</strong><span class="recording">● READY TO RECORD</span></div>
+        <div class="timeline"><div class="timeline-title"><span>Activity timeline</span><span>00:18.42</span></div><div class="wave">
+          <span style="--h:12px"></span><span style="--h:27px"></span><span style="--h:18px"></span><span style="--h:35px"></span><span style="--h:15px"></span><span style="--h:24px"></span><span style="--h:40px"></span><span style="--h:21px"></span><span style="--h:30px"></span><span style="--h:13px"></span><span style="--h:36px"></span><span style="--h:18px"></span><span style="--h:28px"></span><span style="--h:11px"></span><span style="--h:32px"></span><span style="--h:20px"></span><span style="--h:39px"></span><span style="--h:16px"></span><span style="--h:25px"></span><span style="--h:12px"></span><span style="--h:34px"></span><span style="--h:18px"></span><span style="--h:28px"></span><span style="--h:14px"></span>
+        </div></div>
+        <div class="controlrow"><div class="fakebtn hot">● Record</div><div class="fakebtn">▶ Play</div><div class="fakebtn">■ Stop</div></div>
+      </div><div class="appfoot">A little preview of your next productivity boost</div>
+    </div>
+  </div>
+</div>
+<section id="features"><div class="wrap">
+  <div class="section-head"><h2>Small tool. <span class="gradient">Big time saver.</span></h2><p>Everything you need to automate the little things—without a complicated setup.</p></div>
+  <div class="features">
+    <article class="feature"><div class="icon">●</div><h3>Record in one click</h3><p>Capture mouse and keyboard actions with a simple, easy-to-follow workflow.</p></article>
+    <article class="feature"><div class="icon">↻</div><h3>Replay whenever</h3><p>Run your saved macro again and let MakoClick handle the repetitive steps.</p></article>
+    <article class="feature"><div class="icon">⌘</div><h3>Stay in control</h3><p>Clear controls and handy shortcuts help keep your workflow comfortable.</p></article>
+  </div>
+</div></section>
+<section id="downloads"><div class="wrap">
+  <div class="section-head"><h2>Ready to click <span class="gradient">less?</span></h2><p>Choose your platform and get started with MakoClick.</p></div>
+  <div class="downloads">
+    <article class="oscard"><div class="os">⊞</div><h3>Windows</h3><p>For Windows 10 and 11 desktops.</p><a class="btn primary" href="#" onclick="downloadNotice(event,'Windows')">Download for Windows <span>↓</span></a></article>
+    <article class="oscard"><div class="os"></div><h3>macOS</h3><p>For Mac laptops and desktops.</p><a class="btn secondary" href="#" onclick="downloadNotice(event,'macOS')">Download for Mac <span>↓</span></a></article>
+    <article class="oscard"><div class="os">🐧</div><h3>Linux</h3><p>For your favorite Linux distribution.</p><a class="btn secondary" href="#" onclick="downloadNotice(event,'Linux')">Download for Linux <span>↓</span></a></article>
+  </div>
+  <p class="download-caption">Downloads will be linked here when the MakoClick app builds are ready.</p>
+</div></section>
+<section id="about"><div class="wrap"><div class="cta"><div class="eyebrow"><span class="dot"></span> MADE TO KEEP THINGS SIMPLE</div><h2 style="margin-top:18px">Your routine. <span class="gradient">On repeat.</span></h2><p>MakoClick is all about making everyday computer tasks easier, with a friendly interface that stays out of your way.</p><a class="btn primary" href="#downloads">Find your download <span>↓</span></a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 MakoClick. Made for smoother workflows.</span><span>Simple macros. More time for you.</span></div></footer>
+<script>
+function downloadNotice(e,platform){e.preventDefault();alert("The "+platform+" download link isn't connected yet. Add your app installer URL here when it's ready!");}
+</script>
+</body>
+</html>
